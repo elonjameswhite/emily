@@ -56,11 +56,13 @@ ol { list-style:none; margin:0; padding:0; }
 .v { font-size:.92rem; color:var(--muted); } .row:hover .v,.row:hover .tm { color:inherit; opacity:.75; } .v a { text-decoration:none; }
 .tm { font-size:.88rem; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .go { padding:9px 16px; border-radius:999px; border:1px solid currentColor; font-size:.82rem; font-weight:700; text-decoration:none; white-space:nowrap; } .go.hot { background:var(--accent); border-color:var(--accent); color:#fff; }
+.ed { grid-column:6; padding:9px 14px; border-radius:999px; border:1px dashed currentColor; font-size:.82rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+.editor .row { grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.3fr) 120px auto auto; } .editor .row .go { grid-column:5; }
 .past { opacity:.5; } .note { padding:24px 14px; color:var(--muted); } .flag { margin:16px 0 0; padding:9px 14px; border-radius:8px; background:#ffe1d8; color:#7a1c05; font-size:.84rem; }
 .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:14px; margin:clamp(28px,4vw,56px) 0; } .gallery img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; display:block; }
 footer { display:flex; justify-content:space-between; padding:20px 0 36px; border-top:1px solid var(--ink); font-size:.8rem; color:var(--muted); }
 @media (max-width:900px) { .hero { grid-template-columns:1fr; } .pic { aspect-ratio:16/10; order:-1; }
-  .row { grid-template-columns:1fr auto; gap:6px 14px; } .d,.row h3,.v,.tm { grid-column:1; } .go { grid-column:2; grid-row:1 / span 4; align-self:center; } .gallery { grid-template-columns:1fr 1fr; } }
+  .row { grid-template-columns:1fr auto; gap:6px 14px; } .d,.row h3,.v,.tm { grid-column:1; } .go,.editor .row .go { grid-column:2; grid-row:1 / span 4; align-self:center; } .editor .row { grid-template-columns:1fr auto; } .ed { grid-column:1; justify-self:start; margin-top:6px; } .gallery { grid-template-columns:1fr 1fr; } }
 
 </style>
 </head>
@@ -104,6 +106,18 @@ function safeUrl(u) {
   catch { return null; }
 }
 
+// Editing tools show only in a browser where the private Edit page has been opened.
+const EDITOR = (() => { try { return localStorage.getItem("eew_editor") === "1"; } catch { return false; } })();
+
+// Address that opens this one show for editing in Google Calendar (Google asks for sign-in).
+function editUrl(ev) {
+  if (!ev.id) return null;
+  let eid = null;
+  try { eid = new URL(ev.htmlLink).searchParams.get("eid"); } catch {}
+  if (!eid) { try { eid = btoa(ev.id + " " + CONFIG.CALENDAR_ID.replace("@group.calendar.google.com", "@g")).replace(/=+$/, ""); } catch { return null; } }
+  return "https://calendar.google.com/calendar/r/eventedit/" + encodeURIComponent(eid);
+}
+
 function toShow(ev, calTz) {
   const allDay = !ev.start.dateTime;
   const tz = ev.start.timeZone || calTz;
@@ -112,7 +126,7 @@ function toShow(ev, calTz) {
   const sortEnd = allDay ? new Date(ev.end.date + "T00:00:00") : new Date(ev.end.dateTime);
   const d = parseDescription(ev.description);
   return { title: ev.summary || "Show", location: ev.location || "", when, sortEnd,
-           allDay, tz: allDay ? undefined : tz, link: d.link, notes: d.notes };
+           allDay, tz: allDay ? undefined : tz, link: d.link, notes: d.notes, edit: editUrl(ev) };
 }
 
 async function fetchShows() {
@@ -150,11 +164,12 @@ const subUrl = () => "https://calendar.google.com/calendar/render?cid=" + encode
 function link(text, href, cls) { const a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
 function cta(box) {
   if (CONFIG.BOOKING_EMAIL) { const b = el("a", "btn solid", "Book " + CONFIG.NAME.split(" ")[0]); b.href = "mailto:" + CONFIG.BOOKING_EMAIL; box.append(b); }
-  box.append(link("Add dates to Google Calendar", subUrl(), "btn"));
+  if (EDITOR) { box.append(link("Add dates to Google Calendar", subUrl(), "btn")); const e = el("a", "btn", "Edit shows"); e.href = "edit.html"; box.append(e); }
   CONFIG.SOCIAL.forEach(s => box.append(link(s.label, s.url, "btn")));
 }
 function photo(img, file, focus) { img.onerror = () => img.remove(); img.src = file; img.style.objectPosition = focus || "50% 30%"; img.alt = CONFIG.NAME + " on stage"; }
 (async function start() {
+  if (EDITOR) document.body.classList.add("editor");
   document.querySelectorAll("[data-name]").forEach(n => n.textContent = CONFIG.NAME);
   document.querySelectorAll("[data-tagline]").forEach(n => n.textContent = CONFIG.TAGLINE);
   let shows, sample = false, error = null;
@@ -173,6 +188,7 @@ function row(s) {
   const v = el("div", "v"); if (s.location) v.append(link(s.location, mapUrl(s.location)));
   li.append(d, el("h3", null, s.title), v, el("div", "tm", time(s)));
   if (s.link) li.append(link(CONFIG.TICKET_LABEL, s.link, "go hot")); else if (s.location) li.append(link("Map \u2197", mapUrl(s.location), "go"));
+  if (EDITOR && s.edit) li.append(link("Edit \u270E", s.edit, "ed"));
   return li;
 }
 function build({ sample, error, upcoming, past }) {
