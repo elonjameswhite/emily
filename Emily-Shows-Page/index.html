@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emily Epstein White — Live Shows</title>
+<meta name="description" content="Upcoming stand-up dates for Emily Epstein White.">
+
+<script>
+/* ============================================================
+   SETTINGS — everything you'd normally want to change is here.
+   ============================================================ */
+const CONFIG = {
+  // Paste the Google API key between the quotes (Step 2 of setup).
+  // Leave empty to see the page with labelled SAMPLE shows.
+  API_KEY: "",
+
+  // "Emily's Stand-Up Calendar." in Google Calendar.
+  CALENDAR_ID: "5160d98c313099d1cd33bbd6fae9b7ea16cb28b6235efb3596acdc7b02a0db01@group.calendar.google.com",
+
+  NAME: "Emily Epstein White",
+
+  // Photo across the top. Swap the number (1-7) to use a different photo
+  // from the "photos" folder, or set PHOTO to "" for no photo.
+  PHOTO: "photos/EEW_Stage2-12-18-26.jpg",
+  PHOTO_FOCUS: "50% 35%",           // which part stays in frame: left-right% top-bottom%
+
+  // Row of smaller photos under the show list. Delete lines to show fewer, or use [] for none.
+  GALLERY: [
+    { file: "photos/EEW_Stage1-12-18-26.jpg", focus: "60% 30%" },
+    { file: "photos/EEW_Stage5-12-18-26.jpg", focus: "50% 25%" },
+    { file: "photos/EEW_Stage3-12-18-26.jpg", focus: "65% 30%" },
+  ],
+  TAGLINE: "Live stand-up dates",
+  EMPTY_MESSAGE: "No shows announced right now. Check back soon.",
+  TICKET_LABEL: "Tickets",          // button text when a show has a link
+  SHOW_PAST: true,                  // show the "Past shows" section
+  PAST_MONTHS: 6,                   // how far back past shows go
+  SOCIAL: [                         // links under the name; delete or add lines
+    // { label: "Instagram", url: "https://instagram.com/yourhandle" },
+  ],
+};
+</script>
+
+<style>
+/* ============================================================
+   LOOK — change colours and fonts here. Nothing else needed.
+   ============================================================ */
+:root {
+  --bg:        #14110f;   /* page background */
+  --card:      #1f1b18;   /* show row background */
+  --text:      #f4efe9;   /* main text */
+  --muted:     #a89d92;   /* secondary text */
+  --accent:    #e8b04a;   /* date block, buttons, links */
+  --accent-ink:#14110f;   /* text on top of the accent colour */
+  --line:      #332d28;   /* borders */
+  --display: Georgia, "Times New Roman", serif;                       /* name + show titles */
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--body); }
+a { color: var(--accent); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+
+header { text-align: center; margin-bottom: 40px; }
+header.has-photo { position: relative; border-radius: var(--radius); overflow: hidden;
+                   border: 1px solid var(--line); aspect-ratio: 16 / 9; display: flex;
+                   flex-direction: column; justify-content: flex-end; padding: 0 20px 26px; }
+.hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+header.has-photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(12,9,7,.92) 0%, rgba(12,9,7,.55) 28%, rgba(12,9,7,0) 60%); }
+header.has-photo > :not(.hero) { position: relative; z-index: 1; }
+header.has-photo h1 { text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+header.has-photo .tagline { color: var(--accent); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+               border-radius: var(--radius); border: 1px solid var(--line); }
+h1 { font: 700 clamp(2rem, 7vw, 3.2rem)/1.1 var(--display); margin: 0 0 8px; letter-spacing: -0.01em; }
+.tagline { color: var(--muted); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; margin: 0; }
+.social { margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 0.9rem; }
+
+h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+     border-bottom: 1px solid var(--line); padding-bottom: 8px; margin: 40px 0 16px; font-weight: 600; }
+
+.show { display: grid; grid-template-columns: 76px 1fr auto; gap: 18px; align-items: center;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; margin-bottom: 12px; }
+.date { background: var(--accent); color: var(--accent-ink); border-radius: calc(var(--radius) - 3px);
+        text-align: center; padding: 8px 4px; line-height: 1.1; }
+.date .mon { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.date .day { font: 700 1.7rem/1 var(--display); margin: 2px 0; }
+.date .dow { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.info { min-width: 0; }
+.title { font: 700 1.2rem/1.25 var(--display); margin: 0 0 4px; }
+.meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.meta a { color: inherit; }
+.notes { color: var(--muted); font-size: 0.88rem; margin: 6px 0 0; white-space: pre-line; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700;
+       text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+.btn:hover { filter: brightness(1.08); }
+
+.past .show { opacity: 0.6; }
+.past .date { background: var(--line); color: var(--muted); }
+
+.status { text-align: center; color: var(--muted); padding: 32px 0; }
+.sample-flag { text-align: center; background: #5a1f1f; color: #ffd9d9; padding: 8px 12px;
+               border-radius: var(--radius); font-size: 0.85rem; margin-bottom: 24px; }
+footer { text-align: center; margin-top: 48px; font-size: 0.85rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  header.has-photo { aspect-ratio: 4 / 5; }
+  .show { grid-template-columns: 64px 1fr; }
+  .show .btn { grid-column: 1 / -1; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img id="hero" class="hero" alt="" hidden>
+    <h1 id="name"></h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="social" id="social"></div>
+  </header>
+
+  <div id="sample-flag" class="sample-flag" hidden>SAMPLE SHOWS — no API key set yet. These are placeholders, not real dates.</div>
+
+  <h2>Upcoming shows</h2>
+  <div id="upcoming"><p class="status">Loading shows…</p></div>
+
+  <div id="past-section" class="past" hidden>
+    <h2>Past shows</h2>
+    <div id="past"></div>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <footer><a id="subscribe" href="#" target="_blank" rel="noopener">Add this schedule to your Google Calendar</a></footer>
+</div>
+
+<script>
+/* ============================================================
+   HOW A CALENDAR EVENT BECOMES A SHOW ROW
+     Event title        -> show title
+     Event "Location"   -> venue line (links to Google Maps)
+     Event description  -> first web link becomes the Tickets button;
+                           remaining text shows as notes
+   ============================================================ */
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+// Google sends descriptions as plain text or HTML. Return {link, notes} as plain text only.
+function parseDescription(raw) {
+  if (!raw) return { link: null, notes: "" };
+  const doc = new DOMParser().parseFromString(
+    raw.replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n"), "text/html");
+  const a = doc.querySelector("a[href^='http']");
+  let text = doc.body.textContent || "";
+  const m = text.match(/https?:\/\/[^\s<>"']+/);
+  const link = a ? a.getAttribute("href") : (m ? m[0] : null);
+  if (m) text = text.replace(m[0], "");
+  return { link: safeUrl(link), notes: text.replace(/\n{3,}/g, "\n\n").trim() };
+}
+
+function safeUrl(u) {
+  try { const p = new URL(u); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : null; }
+  catch { return null; }
+}
+
+function toShow(ev, calTz) {
+  const allDay = !ev.start.dateTime;
+  const tz = ev.start.timeZone || calTz;
+  // All-day dates are parsed at local noon so the day never shifts.
+  const when = allDay ? new Date(ev.start.date + "T12:00:00") : new Date(ev.start.dateTime);
+  const sortEnd = allDay ? new Date(ev.end.date + "T00:00:00") : new Date(ev.end.dateTime);
+  const d = parseDescription(ev.description);
+  return { title: ev.summary || "Show", location: ev.location || "", when, sortEnd,
+           allDay, tz: allDay ? undefined : tz, link: d.link, notes: d.notes };
+}
+
+function renderShow(s) {
+  const f = (opts) => new Intl.DateTimeFormat("en-US", { timeZone: s.tz, ...opts }).format(s.when);
+  const row = el("article", "show");
+
+  const date = el("div", "date");
+  date.append(el("div", "mon", f({ month: "short" })), el("div", "day", f({ day: "numeric" })),
+              el("div", "dow", f({ weekday: "short" })));
+
+  const info = el("div", "info");
+  info.append(el("h3", "title", s.title));
+  const meta = el("p", "meta");
+  const time = s.allDay ? "" : f({ hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  if (time) meta.append(time);
+  if (s.location) {
+    if (time) meta.append(" · ");
+    const map = el("a", null, s.location);
+    map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.location);
+    map.target = "_blank"; map.rel = "noopener";
+    meta.append(map);
+  }
+  info.append(meta);
+  if (s.notes) info.append(el("p", "notes", s.notes));
+
+  row.append(date, info);
+  if (s.link) {
+    const b = el("a", "btn", CONFIG.TICKET_LABEL);
+    b.href = s.link; b.target = "_blank"; b.rel = "noopener";
+    row.append(b);
+  }
+  return row;
+}
+
+function paint(shows) {
+  const now = new Date();
+  const upcoming = shows.filter(s => s.sortEnd >= now).sort((a, b) => a.when - b.when);
+  const past = shows.filter(s => s.sortEnd < now).sort((a, b) => b.when - a.when);
+
+  const up = document.getElementById("upcoming");
+  up.replaceChildren(...(upcoming.length ? upcoming.map(renderShow)
+                                         : [el("p", "status", CONFIG.EMPTY_MESSAGE)]));
+  if (CONFIG.SHOW_PAST && past.length) {
+    document.getElementById("past").replaceChildren(...past.map(renderShow));
+    document.getElementById("past-section").hidden = false;
+  }
+}
+
+async function fetchShows() {
+  const from = new Date(); from.setMonth(from.getMonth() - (CONFIG.SHOW_PAST ? CONFIG.PAST_MONTHS : 0));
+  const base = "https://www.googleapis.com/calendar/v3/calendars/" +
+               encodeURIComponent(CONFIG.CALENDAR_ID) + "/events";
+  let items = [], calTz, pageToken;
+  do {
+    const q = new URLSearchParams({ key: CONFIG.API_KEY, singleEvents: "true", orderBy: "startTime",
+                                    timeMin: from.toISOString(), maxResults: "250" });
+    if (pageToken) q.set("pageToken", pageToken);
+    const res = await fetch(base + "?" + q);
+    const data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || ("HTTP " + res.status));
+    calTz = data.timeZone; items = items.concat(data.items || []); pageToken = data.nextPageToken;
+  } while (pageToken);
+  return items.filter(e => e.status !== "cancelled" && e.start).map(e => toShow(e, calTz));
+}
+
+function sampleShows() {
+  const day = (n, h) => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(h, 0, 0, 0); return d.toISOString(); };
+  const mk = (n, summary, location, description) => ({ summary, location, description,
+    start: { dateTime: day(n, 20) }, end: { dateTime: day(n, 22) } });
+  return [
+    mk(9,  "SAMPLE — Show title goes here", "Venue Name, City, ST", "https://example.com/tickets\nDoors 7pm. Notes from the event description appear here."),
+    mk(23, "SAMPLE — Show with no ticket link", "Another Venue, City, ST", ""),
+    mk(-20, "SAMPLE — A past show", "Old Venue, City, ST", ""),
+  ].map(e => toShow(e, Intl.DateTimeFormat().resolvedOptions().timeZone));
+}
+
+(async function start() {
+  document.getElementById("name").textContent = CONFIG.NAME;
+  document.getElementById("tagline").textContent = CONFIG.TAGLINE;
+  if (CONFIG.PHOTO) {
+    const h = document.getElementById("hero");
+    h.onerror = () => { h.hidden = true; h.parentElement.classList.remove("has-photo"); };
+    h.src = CONFIG.PHOTO; h.alt = CONFIG.NAME + " performing stand-up";
+    h.style.objectPosition = CONFIG.PHOTO_FOCUS; h.hidden = false;
+    h.parentElement.classList.add("has-photo");
+  }
+  document.getElementById("gallery").append(...(CONFIG.GALLERY || []).map(g => {
+    const i = el("img"); i.onerror = () => i.remove(); i.src = g.file; i.alt = CONFIG.NAME + " on stage"; i.loading = "lazy";
+    i.style.objectPosition = g.focus || "50% 30%"; return i; }));
+  document.getElementById("social").append(...CONFIG.SOCIAL.map(s => {
+    const a = el("a", null, s.label); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; return a; }));
+  document.getElementById("subscribe").href =
+    "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CONFIG.CALENDAR_ID);
+
+  if (!CONFIG.API_KEY) {
+    document.getElementById("sample-flag").hidden = false;
+    paint(sampleShows());
+    return;
+  }
+  try { paint(await fetchShows()); }
+  catch (err) {
+    document.getElementById("upcoming").replaceChildren(
+      el("p", "status", "The schedule couldn't load right now. (" + err.message + ")"));
+  }
+})();
+</script>
+</body>
+</html>
