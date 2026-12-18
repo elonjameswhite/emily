@@ -5,150 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emily Epstein White — Live Shows</title>
 <meta name="description" content="Upcoming stand-up dates for Emily Epstein White.">
-
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <script>
-/* ============================================================
-   SETTINGS — everything you'd normally want to change is here.
-   ============================================================ */
+/* ============ SETTINGS: everything you'd normally change is here ============ */
 const CONFIG = {
-  // Paste the Google API key between the quotes (Step 2 of setup).
-  // Leave empty to see the page with labelled SAMPLE shows.
-  API_KEY: "AIzaSyBOjFgb0BTNPoJIjekanae7M29hgqhoiIY",
-
-  // "Emily's Stand-Up Calendar." in Google Calendar.
+  API_KEY: "AIzaSyBOjFgb0BTNPoJIjekanae7M29hgqhoiIY",   // paste the Google API key between the quotes
   CALENDAR_ID: "5160d98c313099d1cd33bbd6fae9b7ea16cb28b6235efb3596acdc7b02a0db01@group.calendar.google.com",
-
   NAME: "Emily Epstein White",
-
-  // Photo across the top. Swap the number (1-7) to use a different photo
-  // from the "photos" folder, or set PHOTO to "" for no photo.
-  PHOTO: "photos/EEW_Stage2-12-18-26.jpg",
-  PHOTO_FOCUS: "50% 35%",           // which part stays in frame: left-right% top-bottom%
-
-  // Row of smaller photos under the show list. Delete lines to show fewer, or use [] for none.
-  GALLERY: [
-    { file: "photos/EEW_Stage1-12-18-26.jpg", focus: "60% 30%" },
-    { file: "photos/EEW_Stage5-12-18-26.jpg", focus: "50% 25%" },
-    { file: "photos/EEW_Stage3-12-18-26.jpg", focus: "65% 30%" },
-  ],
   TAGLINE: "Live stand-up dates",
+  PHOTO: "photos/EEW_Stage5-12-18-26.jpg",
+  PHOTO_FOCUS: "50% 22%",
+  GALLERY: [{ file: "photos/EEW_Stage2-12-18-26.jpg", focus: "40% 35%" }, { file: "photos/EEW_Stage1-12-18-26.jpg", focus: "62% 30%" }, { file: "photos/EEW_Stage3-12-18-26.jpg", focus: "68% 30%" }, { file: "photos/EEW_Stage4-12-18-26.jpg", focus: "55% 25%" }],
+  BOOKING_EMAIL: "",                // add an email to show a "Book Emily" button
   EMPTY_MESSAGE: "No shows announced right now. Check back soon.",
-  TICKET_LABEL: "Tickets",          // button text when a show has a link
-  SHOW_PAST: true,                  // show the "Past shows" section
-  PAST_MONTHS: 6,                   // how far back past shows go
-  SOCIAL: [                         // links under the name; delete or add lines
-    // { label: "Instagram", url: "https://instagram.com/yourhandle" },
-  ],
+  TICKET_LABEL: "Tickets",
+  SHOW_PAST: true,
+  PAST_MONTHS: 6,
+  SOCIAL: [ /* { label: "Instagram", url: "https://instagram.com/yourhandle" }, */ ],
 };
 </script>
-
 <style>
-/* ============================================================
-   LOOK — change colours and fonts here. Nothing else needed.
-   ============================================================ */
-:root {
-  --bg:        #14110f;   /* page background */
-  --card:      #1f1b18;   /* show row background */
-  --text:      #f4efe9;   /* main text */
-  --muted:     #a89d92;   /* secondary text */
-  --accent:    #e8b04a;   /* date block, buttons, links */
-  --accent-ink:#14110f;   /* text on top of the accent colour */
-  --line:      #332d28;   /* borders */
-  --display: Georgia, "Times New Roman", serif;                       /* name + show titles */
-  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius: 10px;
-}
 
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--body); }
-a { color: var(--accent); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+/* ============ LOOK: colours and font ============ */
+:root { --bg:#f3f1ec; --ink:#0d0d0d; --muted:#6d6a64; --line:#d6d2c9; --accent:#ff4a1c; --card:#ffffff;
+        --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; } html,body { margin:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,56px); }
+.top { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--ink); }
+.top b { font-weight:800; letter-spacing:-.01em; } .nav { display:flex; gap:10px; flex-wrap:wrap; }
+.btn { display:inline-block; padding:9px 16px; border:1px solid var(--ink); border-radius:999px; font-size:.84rem; font-weight:600; text-decoration:none; }
+.btn:hover,.btn.solid { background:var(--ink); color:var(--bg); } .btn.solid:hover { background:var(--accent); border-color:var(--accent); }
+.hero { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(24px,4vw,56px); align-items:end; padding:clamp(28px,4vw,52px) 0; }
+.tag { margin:0 0 18px; font-size:.78rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); }
+h1 { margin:0; font-size:clamp(3.2rem,9.4vw,9.2rem); font-weight:900; line-height:.86; letter-spacing:-.055em; text-transform:uppercase; }
+.next { display:flex; gap:22px; align-items:center; margin-top:clamp(24px,3vw,40px); padding:20px 24px; background:var(--ink); color:var(--bg); border-radius:18px; max-width:640px; }
+.next small { display:block; font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }
+.next .big { font-size:2.6rem; font-weight:900; line-height:1; letter-spacing:-.04em; white-space:nowrap; }
+.next h3 { margin:0; font-size:1.15rem; font-weight:700; line-height:1.2; } .next p { margin:2px 0 0; font-size:.88rem; opacity:.7; }
+.pic { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:22px; display:block; }
+h2 { display:flex; justify-content:space-between; align-items:baseline; margin:clamp(20px,3vw,40px) 0 0; padding-bottom:12px; border-bottom:2px solid var(--ink);
+     font-size:.8rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; } h2 span { color:var(--muted); }
+ol { list-style:none; margin:0; padding:0; }
+.row { display:grid; grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.3fr) 120px auto; gap:20px; align-items:center; padding:20px 14px; border-bottom:1px solid var(--line); transition:background .15s,color .15s; }
+.row:hover { background:var(--ink); color:var(--bg); }
+.d { font-size:1.5rem; font-weight:900; letter-spacing:-.03em; text-transform:uppercase; white-space:nowrap; } .d i { font-style:normal; color:var(--accent); font-size:.74rem; letter-spacing:.14em; font-weight:700; margin-left:8px; }
+.row h3 { margin:0; font-size:1.12rem; font-weight:700; letter-spacing:-.01em; line-height:1.25; }
+.v { font-size:.92rem; color:var(--muted); } .row:hover .v,.row:hover .tm { color:inherit; opacity:.75; } .v a { text-decoration:none; }
+.tm { font-size:.88rem; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.go { padding:9px 16px; border-radius:999px; border:1px solid currentColor; font-size:.82rem; font-weight:700; text-decoration:none; white-space:nowrap; } .go.hot { background:var(--accent); border-color:var(--accent); color:#fff; }
+.past { opacity:.5; } .note { padding:24px 14px; color:var(--muted); } .flag { margin:16px 0 0; padding:9px 14px; border-radius:8px; background:#ffe1d8; color:#7a1c05; font-size:.84rem; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:14px; margin:clamp(28px,4vw,56px) 0; } .gallery img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; display:block; }
+footer { display:flex; justify-content:space-between; padding:20px 0 36px; border-top:1px solid var(--ink); font-size:.8rem; color:var(--muted); }
+@media (max-width:900px) { .hero { grid-template-columns:1fr; } .pic { aspect-ratio:16/10; order:-1; }
+  .row { grid-template-columns:1fr auto; gap:6px 14px; } .d,.row h3,.v,.tm { grid-column:1; } .go { grid-column:2; grid-row:1 / span 4; align-self:center; } .gallery { grid-template-columns:1fr 1fr; } }
 
-header { text-align: center; margin-bottom: 40px; }
-header.has-photo { position: relative; border-radius: var(--radius); overflow: hidden;
-                   border: 1px solid var(--line); aspect-ratio: 16 / 9; display: flex;
-                   flex-direction: column; justify-content: flex-end; padding: 0 20px 26px; }
-.hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-header.has-photo::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(12,9,7,.92) 0%, rgba(12,9,7,.55) 28%, rgba(12,9,7,0) 60%); }
-header.has-photo > :not(.hero) { position: relative; z-index: 1; }
-header.has-photo h1 { text-shadow: 0 2px 18px rgba(0,0,0,.6); }
-header.has-photo .tagline { color: var(--accent); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
-.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
-               border-radius: var(--radius); border: 1px solid var(--line); }
-h1 { font: 700 clamp(2rem, 7vw, 3.2rem)/1.1 var(--display); margin: 0 0 8px; letter-spacing: -0.01em; }
-.tagline { color: var(--muted); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; margin: 0; }
-.social { margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 0.9rem; }
-
-h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
-     border-bottom: 1px solid var(--line); padding-bottom: 8px; margin: 40px 0 16px; font-weight: 600; }
-
-.show { display: grid; grid-template-columns: 76px 1fr auto; gap: 18px; align-items: center;
-        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 16px; margin-bottom: 12px; }
-.date { background: var(--accent); color: var(--accent-ink); border-radius: calc(var(--radius) - 3px);
-        text-align: center; padding: 8px 4px; line-height: 1.1; }
-.date .mon { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
-.date .day { font: 700 1.7rem/1 var(--display); margin: 2px 0; }
-.date .dow { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
-.info { min-width: 0; }
-.title { font: 700 1.2rem/1.25 var(--display); margin: 0 0 4px; }
-.meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
-.meta a { color: inherit; }
-.notes { color: var(--muted); font-size: 0.88rem; margin: 6px 0 0; white-space: pre-line; }
-.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700;
-       text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
-.btn:hover { filter: brightness(1.08); }
-
-.past .show { opacity: 0.6; }
-.past .date { background: var(--line); color: var(--muted); }
-
-.status { text-align: center; color: var(--muted); padding: 32px 0; }
-.sample-flag { text-align: center; background: #5a1f1f; color: #ffd9d9; padding: 8px 12px;
-               border-radius: var(--radius); font-size: 0.85rem; margin-bottom: 24px; }
-footer { text-align: center; margin-top: 48px; font-size: 0.85rem; color: var(--muted); }
-
-@media (max-width: 560px) {
-  header.has-photo { aspect-ratio: 4 / 5; }
-  .show { grid-template-columns: 64px 1fr; }
-  .show .btn { grid-column: 1 / -1; text-align: center; }
-}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img id="hero" class="hero" alt="" hidden>
-    <h1 id="name"></h1>
-    <p class="tagline" id="tagline"></p>
-    <div class="social" id="social"></div>
-  </header>
-
-  <div id="sample-flag" class="sample-flag" hidden>SAMPLE SHOWS — no API key set yet. These are placeholders, not real dates.</div>
-
-  <h2>Upcoming shows</h2>
-  <div id="upcoming"><p class="status">Loading shows…</p></div>
-
-  <div id="past-section" class="past" hidden>
-    <h2>Past shows</h2>
-    <div id="past"></div>
-  </div>
-
+  <div class="top"><b data-name></b><div class="nav" id="cta"><a class="btn solid" href="./">Dates</a><a class="btn" href="media.html">Media</a></div></div>
+  <section class="hero">
+    <div><p class="tag" data-tagline></p><h1 data-name></h1><div class="next" id="next" hidden></div></div>
+    <img class="pic" id="hero" alt="">
+  </section>
+  <h2>Dates <span id="count"></span></h2>
+  <p class="flag" id="flag" hidden>SAMPLE SHOWS: no API key set yet. These are placeholders, not real dates.</p>
+  <ol id="list"></ol>
+  <section id="pastsec" hidden><h2>Past dates <span></span></h2><ol id="past" class="past"></ol></section>
   <div class="gallery" id="gallery"></div>
-
-  <footer><a id="subscribe" href="#" target="_blank" rel="noopener">Add this schedule to your Google Calendar</a></footer>
+  <footer><span data-name></span><span data-tagline></span></footer>
 </div>
-
 <script>
-/* ============================================================
-   HOW A CALENDAR EVENT BECOMES A SHOW ROW
-     Event title        -> show title
-     Event "Location"   -> venue line (links to Google Maps)
-     Event description  -> first web link becomes the Tickets button;
-                           remaining text shows as notes
-   ============================================================ */
-
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -185,52 +115,6 @@ function toShow(ev, calTz) {
            allDay, tz: allDay ? undefined : tz, link: d.link, notes: d.notes };
 }
 
-function renderShow(s) {
-  const f = (opts) => new Intl.DateTimeFormat("en-US", { timeZone: s.tz, ...opts }).format(s.when);
-  const row = el("article", "show");
-
-  const date = el("div", "date");
-  date.append(el("div", "mon", f({ month: "short" })), el("div", "day", f({ day: "numeric" })),
-              el("div", "dow", f({ weekday: "short" })));
-
-  const info = el("div", "info");
-  info.append(el("h3", "title", s.title));
-  const meta = el("p", "meta");
-  const time = s.allDay ? "" : f({ hour: "numeric", minute: "2-digit", timeZoneName: "short" });
-  if (time) meta.append(time);
-  if (s.location) {
-    if (time) meta.append(" · ");
-    const map = el("a", null, s.location);
-    map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.location);
-    map.target = "_blank"; map.rel = "noopener";
-    meta.append(map);
-  }
-  info.append(meta);
-  if (s.notes) info.append(el("p", "notes", s.notes));
-
-  row.append(date, info);
-  if (s.link) {
-    const b = el("a", "btn", CONFIG.TICKET_LABEL);
-    b.href = s.link; b.target = "_blank"; b.rel = "noopener";
-    row.append(b);
-  }
-  return row;
-}
-
-function paint(shows) {
-  const now = new Date();
-  const upcoming = shows.filter(s => s.sortEnd >= now).sort((a, b) => a.when - b.when);
-  const past = shows.filter(s => s.sortEnd < now).sort((a, b) => b.when - a.when);
-
-  const up = document.getElementById("upcoming");
-  up.replaceChildren(...(upcoming.length ? upcoming.map(renderShow)
-                                         : [el("p", "status", CONFIG.EMPTY_MESSAGE)]));
-  if (CONFIG.SHOW_PAST && past.length) {
-    document.getElementById("past").replaceChildren(...past.map(renderShow));
-    document.getElementById("past-section").hidden = false;
-  }
-}
-
 async function fetchShows() {
   const from = new Date(); from.setMonth(from.getMonth() - (CONFIG.SHOW_PAST ? CONFIG.PAST_MONTHS : 0));
   const base = "https://www.googleapis.com/calendar/v3/calendars/" +
@@ -259,35 +143,51 @@ function sampleShows() {
   ].map(e => toShow(e, Intl.DateTimeFormat().resolvedOptions().timeZone));
 }
 
-(async function start() {
-  document.getElementById("name").textContent = CONFIG.NAME;
-  document.getElementById("tagline").textContent = CONFIG.TAGLINE;
-  if (CONFIG.PHOTO) {
-    const h = document.getElementById("hero");
-    h.onerror = () => { h.hidden = true; h.parentElement.classList.remove("has-photo"); };
-    h.src = CONFIG.PHOTO; h.alt = CONFIG.NAME + " performing stand-up";
-    h.style.objectPosition = CONFIG.PHOTO_FOCUS; h.hidden = false;
-    h.parentElement.classList.add("has-photo");
-  }
-  document.getElementById("gallery").append(...(CONFIG.GALLERY || []).map(g => {
-    const i = el("img"); i.onerror = () => i.remove(); i.src = g.file; i.alt = CONFIG.NAME + " on stage"; i.loading = "lazy";
-    i.style.objectPosition = g.focus || "50% 30%"; return i; }));
-  document.getElementById("social").append(...CONFIG.SOCIAL.map(s => {
-    const a = el("a", null, s.label); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; return a; }));
-  document.getElementById("subscribe").href =
-    "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CONFIG.CALENDAR_ID);
 
-  if (!CONFIG.API_KEY) {
-    document.getElementById("sample-flag").hidden = false;
-    paint(sampleShows());
-    return;
-  }
-  try { paint(await fetchShows()); }
-  catch (err) {
-    document.getElementById("upcoming").replaceChildren(
-      el("p", "status", "The schedule couldn't load right now. (" + err.message + ")"));
-  }
+const f = (s, o) => new Intl.DateTimeFormat("en-US", { timeZone: s.tz, ...o }).format(s.when);
+const mapUrl = loc => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(loc);
+const subUrl = () => "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CONFIG.CALENDAR_ID);
+function link(text, href, cls) { const a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+function cta(box) {
+  if (CONFIG.BOOKING_EMAIL) { const b = el("a", "btn solid", "Book " + CONFIG.NAME.split(" ")[0]); b.href = "mailto:" + CONFIG.BOOKING_EMAIL; box.append(b); }
+  box.append(link("Add dates to Google Calendar", subUrl(), "btn"));
+  CONFIG.SOCIAL.forEach(s => box.append(link(s.label, s.url, "btn")));
+}
+function photo(img, file, focus) { img.onerror = () => img.remove(); img.src = file; img.style.objectPosition = focus || "50% 30%"; img.alt = CONFIG.NAME + " on stage"; }
+(async function start() {
+  document.querySelectorAll("[data-name]").forEach(n => n.textContent = CONFIG.NAME);
+  document.querySelectorAll("[data-tagline]").forEach(n => n.textContent = CONFIG.TAGLINE);
+  let shows, sample = false, error = null;
+  if (!CONFIG.API_KEY) { sample = true; shows = sampleShows(); }
+  else { try { shows = await fetchShows(); } catch (err) { shows = []; error = err.message; } }
+  const now = new Date();
+  build({ sample, error,
+    upcoming: shows.filter(s => s.sortEnd >= now).sort((a, b) => a.when - b.when),
+    past: CONFIG.SHOW_PAST ? shows.filter(s => s.sortEnd < now).sort((a, b) => b.when - a.when) : [] });
 })();
+
+function time(s) { return s.allDay ? "" : f(s, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); }
+function row(s) {
+  const li = el("li", "row"), d = el("div", "d", f(s, { month: "short" }) + " " + f(s, { day: "2-digit" }));
+  d.append(el("i", null, f(s, { weekday: "short" })));
+  const v = el("div", "v"); if (s.location) v.append(link(s.location, mapUrl(s.location)));
+  li.append(d, el("h3", null, s.title), v, el("div", "tm", time(s)));
+  if (s.link) li.append(link(CONFIG.TICKET_LABEL, s.link, "go hot")); else if (s.location) li.append(link("Map \u2197", mapUrl(s.location), "go"));
+  return li;
+}
+function build({ sample, error, upcoming, past }) {
+  if (CONFIG.PHOTO) photo(document.getElementById("hero"), CONFIG.PHOTO, CONFIG.PHOTO_FOCUS); else document.getElementById("hero").remove();
+  cta(document.getElementById("cta"));
+  document.getElementById("flag").hidden = !sample;
+  document.getElementById("count").textContent = String(upcoming.length).padStart(2, "0");
+  const n = upcoming[0], nx = document.getElementById("next");
+  if (n) { const b = el("div"); b.append(el("small", null, "Next show"), el("h3", null, n.title), el("p", null, [time(n), n.location].filter(Boolean).join("  ·  ")));
+    nx.append(el("div", "big", f(n, { month: "short" }).toUpperCase() + " " + f(n, { day: "2-digit" })), b); nx.hidden = false; }
+  document.getElementById("list").replaceChildren(...(upcoming.length ? upcoming.map(row)
+    : [el("li", "note", error ? "The schedule couldn't load right now. (" + error + ")" : CONFIG.EMPTY_MESSAGE)]));
+  if (past.length) { document.getElementById("past").replaceChildren(...past.map(row)); document.getElementById("pastsec").hidden = false; }
+  document.getElementById("gallery").append(...(CONFIG.GALLERY || []).map(g => { const i = el("img"); i.loading = "lazy"; photo(i, g.file, g.focus); return i; }));
+}
 </script>
 </body>
 </html>
