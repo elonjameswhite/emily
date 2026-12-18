@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emily Epstein White — Media</title>
+<meta name="description" content="Stand-up clips and media appearances from Emily Epstein White.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<script>
+/* ============ SETTINGS: add, remove or reorder clips here ============
+   id    = the letters after "watch?v=" in a YouTube link
+   url   = use instead of id for a link that is not a YouTube video
+   The first stand-up clip is shown large at the top. */
+const NAME = "Emily Epstein White";
+const STANDUP = [
+  { id: "c_RhAM1wUYg", title: "Punch Line Philly", note: "June 9, 2023" },
+  { id: "rutJkhk1KGs", title: "Tourettes Without Regrets", note: "Oakland Metro" },
+  { id: "SZUtHgBY6d0", title: "Punch Line San Francisco", note: "Stand-up set" },
+  { id: "o11eXx_WD-A", title: "Cheaper Than Therapy", note: "Shelton Theater, San Francisco" },
+  { id: "1jqYY_y99Qo", title: "Lost Weekend Video", note: "San Francisco" },
+];
+const APPEARANCES = [
+  { id: "Tg0t9I5XWmM", title: "The Q with Quincy Harris", note: "Interview" },
+  { id: "29VT-EoVN5Y", title: "Just Different Standards", note: "Podcast, episode 241" },
+  { url: "https://www.kalw.org/show/fsfsf/2016-01-26/fsfsf-comedy-from-amy-miller-emily-epstein-white", title: "FSFSF comedy spotlight", note: "KALW 91.7 FM radio" },
+];
+</script>
+<style>
+/* ============ LOOK: colours and font (matches the dates page) ============ */
+:root { --bg:#f3f1ec; --ink:#0d0d0d; --muted:#6d6a64; --line:#d6d2c9; --accent:#ff4a1c; --card:#ffffff;
+        --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; } html,body { margin:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,56px); }
+.top { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--ink); }
+.top b { font-weight:800; letter-spacing:-.01em; } .nav { display:flex; gap:10px; flex-wrap:wrap; }
+.btn { display:inline-block; padding:9px 16px; border:1px solid var(--ink); border-radius:999px; font-size:.84rem; font-weight:600; text-decoration:none; }
+.btn:hover,.btn.solid { background:var(--ink); color:var(--bg); } .btn.solid:hover { background:var(--accent); border-color:var(--accent); }
+h1 { margin:0; font-size:clamp(3.2rem,9.4vw,9.2rem); font-weight:900; line-height:.86; letter-spacing:-.055em; text-transform:uppercase; }
+.tag { margin:clamp(28px,4vw,52px) 0 18px; font-size:.78rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); }
+h2 { margin:clamp(32px,4vw,56px) 0 20px; padding-bottom:12px; border-bottom:2px solid var(--ink); font-size:.8rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; display:flex; justify-content:space-between; }
+h2 span { color:var(--muted); }
+.feature { margin-top:clamp(24px,3vw,40px); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+.card h3 { margin:12px 0 2px; font-size:1.1rem; font-weight:700; letter-spacing:-.01em; } .feature .card h3 { font-size:1.6rem; font-weight:800; letter-spacing:-.02em; }
+.card p { margin:0; font-size:.88rem; color:var(--muted); display:flex; justify-content:space-between; gap:12px; } .card p a { color:var(--ink); font-weight:600; text-decoration:none; white-space:nowrap; } .card p a:hover { color:var(--accent); }
+.frame { position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0; border:0; border-radius:16px; overflow:hidden; background:var(--ink); cursor:pointer; }
+.feature .frame { border-radius:22px; }
+.frame img,.frame iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; }
+.frame img { transition:transform .3s,opacity .3s; opacity:.92; } .frame:hover img { transform:scale(1.03); opacity:1; }
+.play { position:absolute; left:50%; top:50%; width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; background:var(--accent); display:grid; place-items:center; transition:transform .2s; }
+.play::after { content:""; margin-left:5px; border-left:20px solid #fff; border-top:12px solid transparent; border-bottom:12px solid transparent; } .frame:hover .play { transform:scale(1.1); }
+.feature .play { width:96px; height:96px; margin:-48px 0 0 -48px; } .feature .play::after { border-left-width:28px; border-top-width:17px; border-bottom-width:17px; }
+.linkcard { display:flex; flex-direction:column; justify-content:flex-end; aspect-ratio:16/9; padding:22px; border-radius:16px; background:var(--ink); color:var(--bg); text-decoration:none; font-weight:800; font-size:1.5rem; letter-spacing:-.02em; line-height:1.1; }
+.linkcard small { font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; } .linkcard:hover { background:var(--accent); } .linkcard:hover small { color:#fff; }
+footer { display:flex; justify-content:space-between; margin-top:clamp(32px,4vw,56px); padding:20px 0 36px; border-top:1px solid var(--ink); font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b id="name"></b><div class="nav"><a class="btn" href="./">Dates</a><a class="btn solid" href="media.html">Media</a></div></div>
+  <p class="tag">Stand-up clips and appearances</p>
+  <h1>Media</h1>
+  <div class="feature" id="feature"></div>
+  <h2>Stand-up <span id="c1"></span></h2>
+  <div class="grid" id="standup"></div>
+  <h2>Appearances <span id="c2"></span></h2>
+  <div class="grid" id="appearances"></div>
+  <footer><span id="foot"></span><span>Media</span></footer>
+</div>
+<script>
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function card(c) {
+  const box = el("div", "card");
+  if (!c.id) { const a = el("a", "linkcard"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.append(el("small", null, c.note || "Link"), c.title + " \u2197"); box.append(a); return box; }
+  const yt = "https://www.youtube.com/watch?v=" + c.id;
+  const b = el("button", "frame"); b.type = "button"; b.setAttribute("aria-label", "Play: " + c.title);
+  const img = el("img"); img.alt = ""; img.loading = "lazy"; img.src = "https://i.ytimg.com/vi/" + c.id + "/hqdefault.jpg";
+  b.append(img, el("span", "play"));
+  b.addEventListener("click", () => { const f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + c.id + "?autoplay=1&rel=0";
+    f.title = c.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.replaceChildren(f); b.style.cursor = "default"; }, { once: true });
+  const p = el("p"); p.append(el("span", null, c.note || "")); const a = el("a", null, "YouTube \u2197"); a.href = yt; a.target = "_blank"; a.rel = "noopener"; p.append(a);
+  box.append(b, el("h3", null, c.title), p); return box;
+}
+document.getElementById("name").textContent = NAME; document.getElementById("foot").textContent = NAME;
+const [first, ...rest] = STANDUP;
+if (first) document.getElementById("feature").append(card(first));
+document.getElementById("standup").append(...rest.map(card));
+document.getElementById("appearances").append(...APPEARANCES.map(card));
+document.getElementById("c1").textContent = String(STANDUP.length).padStart(2, "0");
+document.getElementById("c2").textContent = String(APPEARANCES.length).padStart(2, "0");
+</script>
+</body>
+</html>
