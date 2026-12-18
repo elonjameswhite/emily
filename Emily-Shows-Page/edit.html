@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emily Epstein White — Edit shows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<script>
+/* ============ SETTINGS ============ */
+const NAME = "Emily Epstein White";
+const CALENDAR_ID = "5160d98c313099d1cd33bbd6fae9b7ea16cb28b6235efb3596acdc7b02a0db01@group.calendar.google.com";
+const TIME_ZONE = "America/New_York";   // times typed below are read in this zone
+</script>
+<style>
+:root { --bg:#f3f1ec; --ink:#0d0d0d; --muted:#6d6a64; --line:#d6d2c9; --accent:#ff4a1c; --card:#ffffff;
+        --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; } html,body { margin:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { max-width:980px; margin:0 auto; padding:0 clamp(20px,4vw,56px) 56px; }
+.top { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--ink); }
+.top b { font-weight:800; letter-spacing:-.01em; } .nav { display:flex; gap:10px; flex-wrap:wrap; }
+.btn { display:inline-block; padding:9px 16px; border:1px solid var(--ink); border-radius:999px; font-size:.84rem; font-weight:600; text-decoration:none; background:none; color:var(--ink); cursor:pointer; font-family:inherit; }
+.btn:hover,.btn.solid { background:var(--ink); color:var(--bg); }
+.tag { margin:clamp(28px,4vw,48px) 0 16px; font-size:.78rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); }
+h1 { margin:0 0 clamp(24px,3vw,40px); font-size:clamp(2.8rem,8vw,6.4rem); font-weight:900; line-height:.88; letter-spacing:-.055em; text-transform:uppercase; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:clamp(20px,3vw,32px); margin-bottom:20px; }
+.card h2 { margin:0 0 6px; font-size:1.45rem; font-weight:800; letter-spacing:-.02em; } .card h2 i { font-style:normal; color:var(--accent); margin-right:10px; }
+.card > p { margin:0 0 18px; color:var(--muted); font-size:.94rem; }
+.grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; } .full { grid-column:1 / -1; }
+label { display:block; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+input,textarea { display:block; width:100%; margin-top:6px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); font:500 1rem var(--font); }
+input:focus,textarea:focus { outline:2px solid var(--ink); outline-offset:1px; } textarea { min-height:84px; resize:vertical; }
+.go { display:inline-block; margin-top:18px; padding:14px 24px; border:0; border-radius:999px; background:var(--accent); color:#fff; font:700 1rem var(--font); cursor:pointer; text-decoration:none; }
+.go:hover { background:var(--ink); } .go.dark { background:var(--ink); } .go.dark:hover { background:var(--accent); }
+.err { margin:12px 0 0; color:#b3260a; font-weight:600; font-size:.9rem; min-height:1.2em; }
+ul { margin:0; padding-left:20px; color:var(--ink); } li { margin:6px 0; } li b { font-weight:700; }
+@media (max-width:700px) { .grid { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b id="name"></b><div class="nav"><a class="btn" href="./">Dates</a><a class="btn" href="media.html">Media</a><a class="btn solid" href="edit.html">Edit shows</a></div></div>
+  <p class="tag">Private page for Emily</p>
+  <h1>Edit shows</h1>
+
+  <form class="card" id="add">
+    <h2><i>1</i>Add a show</h2>
+    <p>Fill this in and press the button. Google asks you to sign in, then opens the show already filled in on your Stand-Up Calendar. Press Save there and it appears on the site.</p>
+    <div class="grid">
+      <label class="full">Show name<input id="title" required placeholder="What the public should see"></label>
+      <label>Date<input id="date" type="date" required></label>
+      <label>Starts<input id="start" type="time" value="19:30" required></label>
+      <label>Ends<input id="end" type="time" value="21:00" required></label>
+      <label class="full">Venue and address<input id="venue" placeholder="Venue name, street, city, state"></label>
+      <label class="full">Ticket link (optional)<input id="tickets" type="url" placeholder="https://"></label>
+      <label class="full">Notes shown under the show (optional)<textarea id="notes" placeholder="Doors 7pm, 21+, special guests"></textarea></label>
+    </div>
+    <button class="go" type="submit">Sign in with Google and add this show</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <div class="card">
+    <h2><i>2</i>Change or remove a show</h2>
+    <p>Opens your Google Calendar list. Click the show, then the pencil to edit or the trash can to remove it. Changes appear on the site right away.</p>
+    <a class="go dark" href="https://calendar.google.com/calendar/r/agenda" target="_blank" rel="noopener">Sign in with Google and open my shows</a>
+  </div>
+
+  <div class="card">
+    <h2><i>3</i>Good to know</h2>
+    <ul>
+      <li><b>Everything on the Stand-Up Calendar is public</b> the moment it is saved. Keep pay and private notes on your personal calendar.</li>
+      <li><b>Show name</b> is the event title. <b>Venue</b> is the Location box. Both appear on the site exactly as typed.</li>
+      <li><b>Tickets button:</b> the first link in the event description becomes it.</li>
+      <li><b>Times</b> typed here are Eastern. For a show in another time zone, change the time zone in Google before saving.</li>
+      <li><b>Only your Google account</b> (and Elon's) can save changes. Anyone else who finds this page can fill in the form but cannot save anything.</li>
+    </ul>
+  </div>
+</div>
+<script>
+document.getElementById("name").textContent = NAME;
+const $ = id => document.getElementById(id);
+const stamp = (d, t) => d.replaceAll("-", "") + "T" + t.replace(":", "") + "00";
+function nextDay(d) { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); }
+$("add").addEventListener("submit", e => {
+  e.preventDefault();
+  const title = $("title").value.trim(), date = $("date").value, start = $("start").value, end = $("end").value;
+  if (!title || !date || !start || !end) { $("err").textContent = "Show name, date and both times are needed."; return; }
+  const tix = $("tickets").value.trim();
+  if (tix && !/^https?:\/\//i.test(tix)) { $("err").textContent = "The ticket link needs to start with https://"; return; }
+  $("err").textContent = "";
+  const endDate = end <= start ? nextDay(date) : date;
+  const q = new URLSearchParams({ action: "TEMPLATE", src: CALENDAR_ID, text: title,
+    dates: stamp(date, start) + "/" + stamp(endDate, end), ctz: TIME_ZONE,
+    location: $("venue").value.trim(), details: [tix, $("notes").value.trim()].filter(Boolean).join("\n") });
+  window.open("https://calendar.google.com/calendar/render?" + q, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
