@@ -35,6 +35,7 @@ input,textarea { display:block; width:100%; margin-top:6px; padding:12px 14px; b
 input:focus,textarea:focus { outline:2px solid var(--ink); outline-offset:1px; } textarea { min-height:84px; resize:vertical; }
 .go { display:inline-block; margin-top:18px; padding:14px 24px; border:0; border-radius:999px; background:var(--accent); color:#fff; font:700 1rem var(--font); cursor:pointer; text-decoration:none; }
 .go:hover { background:var(--ink); } .go.dark { background:var(--ink); } .go.dark:hover { background:var(--accent); }
+.mode { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:0 0 20px; padding:14px 18px; border-radius:14px; background:var(--ink); color:var(--bg); font-size:.92rem; } .mode .btn { border-color:var(--bg); color:var(--bg); } .mode .btn:hover { background:var(--bg); color:var(--ink); }
 .err { margin:12px 0 0; color:#b3260a; font-weight:600; font-size:.9rem; min-height:1.2em; }
 ul { margin:0; padding-left:20px; color:var(--ink); } li { margin:6px 0; } li b { font-weight:700; }
 @media (max-width:700px) { .grid { grid-template-columns:1fr 1fr; } }
@@ -45,6 +46,7 @@ ul { margin:0; padding-left:20px; color:var(--ink); } li { margin:6px 0; } li b 
   <div class="top"><b id="name"></b><div class="nav"><a class="btn" href="./">Dates</a><a class="btn" href="media.html">Media</a><a class="btn solid" href="edit.html">Edit shows</a></div></div>
   <p class="tag">Private page for Emily</p>
   <h1>Edit shows</h1>
+  <p class="mode" id="mode"><span><b>Editing tools are on in this browser.</b> On the Dates page, every show now has its own Edit button, and the "Add dates to Google Calendar" button is back. Visitors see neither.</span><button class="btn" type="button" id="off">Turn off on this device</button></p>
 
   <form class="card" id="add">
     <h2><i>1</i>Add a show</h2>
@@ -64,7 +66,7 @@ ul { margin:0; padding-left:20px; color:var(--ink); } li { margin:6px 0; } li b 
 
   <div class="card">
     <h2><i>2</i>Change or remove a show</h2>
-    <p>Opens your Google Calendar list. Click the show, then the pencil to edit or the trash can to remove it. Changes appear on the site right away.</p>
+    <p>Quickest: go to the <a href="./">Dates page</a> and press Edit next to the show. It opens that show in Google Calendar, ready to change or delete. Or open the full list below. Changes appear on the site right away.</p>
     <a class="go dark" href="https://calendar.google.com/calendar/r/agenda" target="_blank" rel="noopener">Sign in with Google and open my shows</a>
   </div>
 
@@ -81,6 +83,9 @@ ul { margin:0; padding-left:20px; color:var(--ink); } li { margin:6px 0; } li b 
 </div>
 <script>
 document.getElementById("name").textContent = NAME;
+// Opening this page marks this browser as an editor's, which un-hides the editing tools on the Dates page.
+try { localStorage.setItem("eew_editor", "1"); } catch { document.getElementById("mode").hidden = true; }
+document.getElementById("off").addEventListener("click", () => { try { localStorage.removeItem("eew_editor"); } catch {} location.href = "./"; });
 const $ = id => document.getElementById(id);
 const stamp = (d, t) => d.replaceAll("-", "") + "T" + t.replace(":", "") + "00";
 function nextDay(d) { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); }
